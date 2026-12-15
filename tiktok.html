@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Connect TikTok</title><link rel="stylesheet" href="_legal.css"></head><body><main>
+<h1>Connect TikTok</h1><p class="dim">Now You Notice Publisher</p>
+<div id="ok" hidden>
+  <p>TikTok said yes. Copy this one-time code, then paste it into the <b>Connect TikTok</b> workflow on GitHub
+  within 5 minutes. It works once and then expires.</p>
+  <div class="box"><span id="code"></span></div>
+  <button id="copy">Copy code</button> <span id="done" class="dim"></span>
+</div>
+<div id="err" hidden><p>TikTok did not connect: <b id="why"></b></p><p>Close this page and try the sign-in link again.</p></div>
+<div id="none" hidden>
+  <p>Paste the <b>Client key</b> from your TikTok developer app (it is not secret), then sign in with the
+  Now You Notice TikTok account. TikTok sends you back here with a one-time code.</p>
+  <p><input id="key" placeholder="Client key" autocomplete="off" style="width:100%;font:16px ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text)"></p>
+  <button id="go">Sign in with TikTok</button>
+</div>
+<p class="dim" style="margin-top:40px"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></p>
+</main><script>
+const q = new URLSearchParams(location.search), code = q.get("code"), err = q.get("error");
+if (code) { document.getElementById("ok").hidden = false; document.getElementById("code").textContent = code;
+  document.getElementById("copy").onclick = async () => { try { await navigator.clipboard.writeText(code);
+    document.getElementById("done").textContent = "Copied"; } catch (e) { document.getElementById("done").textContent = "Press and hold the code to copy it"; } };
+  const want = sessionStorage.getItem("tt_state");
+  if (want && q.get("state") !== want) { document.getElementById("ok").hidden = true; document.getElementById("err").hidden = false;
+    document.getElementById("why").textContent = "the reply does not match this sign-in. Start again."; }
+} else if (err) { document.getElementById("err").hidden = false;
+  document.getElementById("why").textContent = q.get("error_description") || err;
+} else { document.getElementById("none").hidden = false;
+  const box = document.getElementById("key");
+  try { box.value = localStorage.getItem("tt_key") || ""; } catch (e) {}
+  document.getElementById("go").onclick = () => {
+    const key = box.value.trim(); if (!key) { box.focus(); return; }
+    const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    try { localStorage.setItem("tt_key", key); sessionStorage.setItem("tt_state", state); } catch (e) {}
+    location.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({ client_key: key, response_type: "code",
+      scope: "user.info.basic,video.upload,video.publish", redirect_uri: "https://tickertheory.github.io/now-you-notice-site/tiktok.html", state });
+  };
+}
+</script></body></html>
