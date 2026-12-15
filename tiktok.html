@@ -34,7 +34,7 @@ if (code) { document.getElementById("ok").hidden = false; document.getElementByI
     const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
     try { localStorage.setItem("tt_key", key); sessionStorage.setItem("tt_state", state); } catch (e) {}
     location.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({ client_key: key, response_type: "code",
-      scope: "user.info.basic,video.upload,video.publish", redirect_uri: "https://tickertheory.github.io/now-you-notice-site/tiktok.html", state });
+      scope: "user.info.basic,video.upload", redirect_uri: "https://tickertheory.github.io/now-you-notice-site/tiktok.html", state });
   };
 }
 </script></body></html>
